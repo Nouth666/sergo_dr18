@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Серому — 18, дорогой</title>
+<style>
+  :root{
+    --bg:#151314;
+    --bg2:#1f1b1a;
+    --gold:#e8b13a;
+    --gold-light:#f6d888;
+    --cream:#f4ead9;
+    --red:#c0392b;
+    --card:#231f1e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Georgia','Times New Roman',serif;
+    background:var(--bg);
+    color:var(--cream);
+    overflow-x:hidden;
+  }
+  .container{max-width:900px;margin:0 auto;padding:0 24px;}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:70px 24px 60px;
+    text-align:center;
+    background:radial-gradient(ellipse at top, #2a2422, var(--bg));
+    border-bottom:3px solid var(--gold);
+  }
+  .hero .eyebrow{
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-size:14px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(34px,7vw,64px);
+    margin:0 0 10px;
+    color:var(--gold-light);
+    text-shadow:0 3px 0 rgba(0,0,0,.4);
+    line-height:1.1;
+  }
+  .hero .date{
+    font-size:20px;
+    color:var(--cream);
+    opacity:.85;
+    margin-bottom:36px;
+  }
+  .hero-photo{
+    width:230px;
+    height:230px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid var(--gold);
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+  .hero-tagline{
+    margin-top:28px;
+    font-size:22px;
+    font-style:italic;
+    color:var(--gold-light);
+  }
+
+  section{padding:60px 0;}
+  h2.section-title{
+    text-align:center;
+    font-size:clamp(26px,4vw,38px);
+    color:var(--gold-light);
+    margin-bottom:8px;
+  }
+  .section-sub{
+    text-align:center;
+    color:var(--cream);
+    opacity:.65;
+    margin-bottom:44px;
+    font-size:16px;
+  }
+
+  /* TIMELINE */
+  .timeline{
+    position:relative;
+    padding-left:28px;
+    border-left:3px solid var(--gold);
+  }
+  .t-item{
+    position:relative;
+    margin-bottom:48px;
+  }
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left:-38px;
+    top:4px;
+    width:16px;height:16px;
+    background:var(--gold);
+    border-radius:50%;
+    border:3px solid var(--bg);
+  }
+  .t-year{
+    color:var(--gold);
+    font-weight:bold;
+    font-size:14px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .t-text{font-size:17px;line-height:1.6;color:var(--cream);}
+  .t-photo{
+    margin-top:14px;
+    max-width:320px;
+    width:100%;
+    border-radius:10px;
+    border:3px solid var(--gold);
+    display:block;
+  }
+
+  /* QUOTES */
+  .quotes-wall{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+  }
+  .quote-card{
+    background:var(--card);
+    border-left:4px solid var(--red);
+    padding:20px 22px;
+    border-radius:6px;
+    font-size:17px;
+    font-style:italic;
+    color:var(--gold-light);
+    box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+
+  /* PASSPORT */
+  .passport{
+    max-width:420px;
+    margin:0 auto;
+    background:linear-gradient(160deg,#2b2320,#1a1615);
+    border:2px solid var(--gold);
+    border-radius:14px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 12px 40px rgba(0,0,0,.5);
+  }
+  .passport-title{
+    color:var(--gold);
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:13px;
+    margin-bottom:16px;
+  }
+  .passport img{
+    width:140px;height:140px;
+    object-fit:cover;
+    border-radius:8px;
+    border:3px solid var(--gold);
+    margin-bottom:16px;
+  }
+  .passport-name{font-size:26px;color:var(--gold-light);margin-bottom:4px;}
+  .passport-row{
+    display:flex;
+    justify-content:space-between;
+    border-top:1px dashed rgba(232,177,58,.35);
+    padding:10px 0;
+    font-size:14px;
+    text-align:left;
+  }
+  .passport-row span:first-child{opacity:.6;}
+  .stamp{
+    margin-top:18px;
+    display:inline-block;
+    color:var(--red);
+    border:2px solid var(--red);
+    padding:6px 14px;
+    border-radius:6px;
+    transform:rotate(-6deg);
+    font-weight:bold;
+    letter-spacing:1px;
+    font-size:13px;
+  }
+
+  /* VIDEO */
+  .video-block{
+    text-align:center;
+  }
+  video{
+    max-width:340px;
+    width:100%;
+    border-radius:12px;
+    border:4px solid var(--gold);
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+  }
+  .video-caption{
+    margin-top:16px;
+    color:var(--gold-light);
+    font-style:italic;
+    font-size:16px;
+  }
+
+  /* GALLERY */
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+  }
+  .gallery img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+    border:2px solid var(--gold);
+  }
+
+  /* FINAL */
+  .final{
+    text-align:center;
+    background:radial-gradient(ellipse at bottom, #2a2422, var(--bg));
+    border-top:3px solid var(--gold);
+  }
+  .final p{
+    font-size:19px;
+    line-height:1.8;
+    max-width:640px;
+    margin:0 auto 18px;
+  }
+  .signature{
+    margin-top:36px;
+    font-size:22px;
+    color:var(--gold-light);
+    font-style:italic;
+  }
+  .final-quote{
+    margin-top:30px;
+    font-size:24px;
+    color:var(--red);
+    font-weight:bold;
+  }
+  footer{
+    text-align:center;
+    padding:24px;
+    color:rgba(244,234,217,.4);
+    font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="eyebrow">С Днём Рождения</div>
+    <h1>Серому — 18, дорогой</h1>
+    <div class="date">15 августа</div>
+    <img class="hero-photo" src="media/photo1.jpg" alt="Серый">
+    <div class="hero-tagline">«Пришёл — увидел — разъебал»</div>
+  </div>
+
+  <div class="container">
+
+    <section>
+      <h2 class="section-title">11 лет вместе</h2>
+      <p class="section-sub">Один класс, одна компания, ни одной ссоры</p>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-year">2015 — начало</div>
+          <div class="t-text">Познакомились в одном классе. Тогда ещё никто не знал, что это на 11 лет вперёд и без единого срыва.</div>
+        </div>
+        <div class="t-item">
+          <div class="t-year">Школьные годы</div>
+          <div class="t-text">Тысячи серий «Непосредственно Кахи», и половина наших фраз с тех пор — оттуда. «Каха, ты как меня нашёл» — это уже не цитата, это про нас.</div>
+          <img class="t-photo" src="media/photo4.jpg" alt="класс, брекеты, смех">
+        </div>
+        <div class="t-item">
+          <div class="t-year">Разные колледжи, одна компания</div>
+          <div class="t-text">Разошлись по разным колледжам — и ничего не изменилось. Общаемся каждый день, как будто до сих пор сидим за одной партой.</div>
+          <img class="t-photo" src="media/photo5.jpg" alt="втроём зимой">
+        </div>
+        <div class="t-item">
+          <div class="t-year">Сейчас</div>
+          <div class="t-text">Серый, Аркадий, Валера — три брата, которых так и не смогли поссорить 11 лет жизни. За близкого до конца.</div>
+          <img class="t-photo" src="media/photo2.jpg" alt="втроём у воды">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Наши цитаты</h2>
+      <p class="section-sub">Каждая — уже не из сериала, а про нас</p>
+      <div class="quotes-wall">
+        <div class="quote-card">«Пришёл — увидел — разъебал»</div>
+        <div class="quote-card">«Я Колумба, этот хипиш мы не вывезем»</div>
+        <div class="quote-card">«Вот, в цвет, в масть»</div>
+        <div class="quote-card">«Мы в танк срём»</div>
+        <div class="quote-card">«Каха, ты как меня нашёл»</div>
+        <div class="quote-card">«Какая разница кто какой национальности»</div>
+        <div class="quote-card">«Достал нож — режь»</div>
+        <div class="quote-card">«Не послушай, а выслушай»</div>
+        <div class="quote-card">«За близкого до конца»</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Паспорт совершеннолетия</h2>
+      <p class="section-sub">Выдан по случаю вступления в клуб «18+»</p>
+      <div class="passport">
+        <div class="passport-title">Удостоверение братства</div>
+        <img src="media/photo1.jpg" alt="Серый">
+        <div class="passport-name">Серый</div>
+        <div class="passport-row"><span>Возраст</span><span>18 лет</span></div>
+        <div class="passport-row"><span>Стаж дружбы</span><span>11 лет</span></div>
+        <div class="passport-row"><span>Ссор за всё время</span><span>0</span></div>
+        <div class="passport-row"><span>Выдано</span><span>Аркадием и Валерой</span></div>
+        <div class="passport-row"><span>Дата выдачи</span><span>15.08.2026</span></div>
+        <div class="stamp">дорогой ✓ проверено</div>
+      </div>
+    </section>
+
+    <section class="video-block">
+      <h2 class="section-title">Легендарная походка</h2>
+      <video controls playsinline src="media/pohodka.mp4"></video>
+      <div class="video-caption">Без комментариев. Просто пересматривайте раз в год.</div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Фотоотчёт за 11 лет</h2>
+      <div class="gallery">
+        <img src="media/photo2.jpg" alt="втроём у воды">
+        <img src="media/photo3.jpg" alt="втроём у здания">
+        <img src="media/photo4.jpg" alt="класс, селфи">
+        <img src="media/photo5.jpg" alt="зима, магазин">
+      </div>
+    </section>
+
+  </div>
+
+  <div class="final">
+    <div class="container">
+      <h2 class="section-title">Серый, дорогой</h2>
+      <p>11 лет, ни одной ссоры и куча общих шуток — такого не бывает случайно. С тобой всегда легко, всегда смешно и всегда надёжно, что бы ни происходило.</p>
+      <p>С совершеннолетием тебя. Дальше — только вместе.</p>
+      <div class="signature">Твои Аркадий и Валера</div>
+      <div class="final-quote">За близкого до конца.</div>
+    </div>
+  </div>
+
+  <footer>сделано с любовью и без единого срыва — 11 лет подряд</footer>
+
+</body>
+</html>
